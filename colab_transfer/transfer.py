@@ -1,4 +1,3 @@
-import glob
 import shutil
 from pathlib import Path
 
@@ -10,6 +9,7 @@ from colab_transfer.utils import (
 
 
 def copy_file(file_name, source=None, destination=None, verbose=True):
+    """Copy a file from source to destination, unless it already exists there."""
     if not is_google_drive_mounted():
         mount_google_drive()
 
@@ -21,25 +21,26 @@ def copy_file(file_name, source=None, destination=None, verbose=True):
     else:
         Path(destination).mkdir(parents=True, exist_ok=True)
 
-    input_file_name = source + file_name
-    output_file_name = destination + file_name
+    input_file = Path(source) / file_name
+    output_file = Path(destination) / file_name
 
-    if Path(output_file_name).exists():
+    if output_file.exists():
         if verbose:
-            print(f'File {output_file_name} already exists. Copy skipped.')
+            print(f'File {output_file} already exists. Copy skipped.')
     else:
         if verbose:
-            print(f'Copying {input_file_name} to {output_file_name}')
+            print(f'Copying {input_file} to {output_file}')
 
         try:
-            shutil.copyfile(input_file_name, output_file_name)
+            shutil.copyfile(input_file, output_file)
         except FileNotFoundError:
-            print(f'File {input_file_name} could not be found. Copy aborted.')
+            print(f'File {input_file} could not be found. Copy aborted.')
 
     return
 
 
 def copy_folder(folder_name, source=None, destination=None, verbose=True):
+    """Copy a folder from source to destination, unless it already exists there."""
     if not is_google_drive_mounted():
         mount_google_drive()
 
@@ -51,27 +52,28 @@ def copy_folder(folder_name, source=None, destination=None, verbose=True):
     else:
         Path(destination).mkdir(parents=True, exist_ok=True)
 
-    input_folder_name = source + folder_name
-    output_folder_name = destination + folder_name
+    input_folder = Path(source) / folder_name
+    output_folder = Path(destination) / folder_name
 
-    if Path(output_folder_name).exists():
+    if output_folder.exists():
         if verbose:
-            print(f'Folder {output_folder_name} already exists. Copy skipped.')
+            print(f'Folder {output_folder} already exists. Copy skipped.')
     else:
         if verbose:
-            print(f'Copying {input_folder_name} to {output_folder_name}')
+            print(f'Copying {input_folder} to {output_folder}')
 
         try:
-            shutil.copytree(src=input_folder_name, dst=output_folder_name)
+            shutil.copytree(src=input_folder, dst=output_folder)
         except FileNotFoundError:
             print(
-                f'Folder {input_folder_name} could not be found. Copy aborted.',
+                f'Folder {input_folder} could not be found. Copy aborted.',
             )
 
     return
 
 
 def copy_folder_structure(source=None, destination=None, verbose=True):
+    """Copy every file and folder at the root of source into destination."""
     if not is_google_drive_mounted():
         mount_google_drive()
 
@@ -83,9 +85,11 @@ def copy_folder_structure(source=None, destination=None, verbose=True):
     else:
         Path(destination).mkdir(parents=True, exist_ok=True)
 
-    files_and_folders = glob.glob(source + '*')
+    source_path = Path(source)
 
-    root_files = glob.glob(source + '*.*')
+    files_and_folders = [str(path) for path in source_path.glob('*')]
+
+    root_files = [str(path) for path in source_path.glob('*.*')]
     root_folders = set(files_and_folders).difference(root_files)
 
     if verbose:

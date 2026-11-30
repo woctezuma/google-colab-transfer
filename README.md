@@ -9,6 +9,8 @@ This repository contains Python code to transfer data between [Google Colab](htt
 
 > Disclaimer: If files or folders already exist at the destination, then they will not be overwritten. If you want to force an update, ensure that you delete them first.
 
+`source` and `destination` paths are joined with `pathlib`, so a trailing slash is optional.
+
 ## Installation
 
 The code is packaged for [PyPI](https://pypi.org/project/Google-Colab-Transfer/), so that the installation consists in running:

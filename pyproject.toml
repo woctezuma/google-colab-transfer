@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "Google-Colab-Transfer"
+version = "0.1.6"
+description = "Transfer data between Colab and Drive."
+readme = "README.md"
+keywords = ["google-colab", "google-colaboratory", "google-drive"]
+authors = [{ name = "Wok", email = "wok@tuta.io" }]
+requires-python = ">=3"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/woctezuma/google-colab-transfer"
+
+[tool.setuptools.packages.find]
+include = ["colab_transfer*"]
+
+[tool.ruff]
+line-length = 127
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "PTH"]
