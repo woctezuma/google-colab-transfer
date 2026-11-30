@@ -8,17 +8,21 @@ with suppress(ModuleNotFoundError):
 
 
 def mount_google_drive():
+    """Mount Google Drive, printing a message if a Colab session is required."""
     try:
         drive.mount(get_path_to_root_of_google_drive())
     except NameError:
         print(
             'Google Drive cannot be mounted. Please ensure that a session of Colaboratory is running.',
         )
+    except Exception as error:
+        print(f'Google Drive could not be mounted: {error}')
 
     return
 
 
 def is_google_drive_mounted():
+    """Return True if the Google Drive mount point exists on the local filesystem."""
     google_drive_is_mounted = Path(get_path_to_root_of_google_drive()).exists()
 
     return google_drive_is_mounted

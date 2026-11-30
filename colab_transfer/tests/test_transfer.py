@@ -1,3 +1,4 @@
+import shutil
 import unittest
 from pathlib import Path
 
@@ -31,9 +32,13 @@ class TestTransferMethods(unittest.TestCase):
 
         return
 
-    def test_copy_file(self):
+    def setUp(self):
         self.create_dummy_data()
 
+    def tearDown(self):
+        shutil.rmtree(self.get_dummy_data_root(), ignore_errors=True)
+
+    def test_copy_file(self):
         input_file_name = 'dummy_file.txt'
 
         input_folder = 'dummy_data_for_unit_test/input/'
@@ -51,8 +56,6 @@ class TestTransferMethods(unittest.TestCase):
         self.assertTrue(Path(path_to_output_file).exists())
 
     def test_copy_folder_structure(self):
-        self.create_dummy_data()
-
         input_folder = 'dummy_data_for_unit_test/input/'
 
         output_data_folder_name = self.get_dummy_data_root() + 'output/'
