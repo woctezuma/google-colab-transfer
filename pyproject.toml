@@ -9,7 +9,7 @@ description = "Transfer data between Colab and Drive."
 readme = "README.md"
 keywords = ["google-colab", "google-colaboratory", "google-drive"]
 authors = [{ name = "Wok", email = "wok@tuta.io" }]
-requires-python = ">=3"
+requires-python = ">=3.11"
 classifiers = [
     "Development Status :: 4 - Beta",
     "Programming Language :: Python :: 3",

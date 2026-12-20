@@ -1,24 +1,24 @@
-from contextlib import suppress
 from pathlib import Path
 
 from colab_transfer.utils import get_path_to_root_of_google_drive
 
-with suppress(ModuleNotFoundError):
+try:
     from google.colab import drive
+except ModuleNotFoundError:
+    drive = None
 
 
 def mount_google_drive():
-    """Mount Google Drive, printing a message if a Colab session is required."""
-    try:
-        drive.mount(get_path_to_root_of_google_drive())
-    except NameError:
-        print(
+    """Mount Google Drive, raising an error if the mount fails."""
+    if drive is None:
+        raise RuntimeError(
             'Google Drive cannot be mounted. Please ensure that a session of Colaboratory is running.',
         )
-    except Exception as error:
-        print(f'Google Drive could not be mounted: {error}')
 
-    return
+    try:
+        drive.mount(get_path_to_root_of_google_drive())
+    except Exception as error:
+        raise RuntimeError(f'Google Drive could not be mounted: {error}') from error
 
 
 def is_google_drive_mounted():
