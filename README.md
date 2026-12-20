@@ -9,6 +9,8 @@ This repository contains Python code to transfer data between [Google Colab](htt
 
 > Disclaimer: If files or folders already exist at the destination, then they will not be overwritten. If you want to force an update, ensure that you delete them first.
 
+Python 3.11 or newer is required. Missing source paths and Google Drive mounting failures raise exceptions. Drive is mounted only when a source or destination is inside `/content/drive`, and at most once per copy operation.
+
 `source` and `destination` paths are joined with `pathlib`, so a trailing slash is optional.
 
 ## Installation
